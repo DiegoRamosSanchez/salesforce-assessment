@@ -1,0 +1,37 @@
+<template>
+    <lightning-card title="Engagement Summary" icon-name="standard:engagement">
+        <div class="slds-p-around_medium">
+            <template if:true={data}>
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <div class="slds-col slds-size_1-of-3">
+                        <lightning-formatted-number
+                            value={data.opportunityAmount}
+                            format-style="currency"
+                            currency-code="USD">
+                        </lightning-formatted-number>
+                        <p class="slds-text-color_weak">Opportunity Amount</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <p class="slds-text-heading_large">{data.completedTasks}</p>
+                        <p class="slds-text-color_weak">Completed Tasks</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <p class="slds-text-heading_large">{data.upcomingEvents}</p>
+                        <p class="slds-text-color_weak">Upcoming Events</p>
+                    </div>
+                </div>
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                        label="Quick Follow-Up Call"
+                        variant="brand"
+                        onclick={handleFollowUp}
+                        disabled={isLoading}>
+                    </lightning-button>
+                </div>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">Error loading data.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
